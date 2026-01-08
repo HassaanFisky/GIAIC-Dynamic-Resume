@@ -1,14 +1,33 @@
-document.querySelector('form').addEventListener('submit', function (e) {
-    e.preventDefault();
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('form');
+    const statusMessage = document.getElementById('status-message');
     
-    const name = document.querySelector('#name').value;
-    const email = document.querySelector('#email').value;
-    const message = document.querySelector('#message').value;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
 
-    console.log('Form Submitted');
-    console.log('Name:', name);
-    console.log('Email:', email);
-    console.log('Message:', message);
-    
-    alert("Thank you for reaching out! Your message has been sent.");
+        const nameInput = document.querySelector('#name');
+        const emailInput = document.querySelector('#email');
+        const messageInput = document.querySelector('#message');
+
+        // Simulate form submission
+        console.log('Form Submitted');
+        console.log('Name:', nameInput.value);
+        console.log('Email:', emailInput.value);
+        console.log('Message:', messageInput.value);
+
+        // Display success message
+        statusMessage.textContent = "Thank you for reaching out! Your message has been sent.";
+        statusMessage.classList.remove('hidden');
+
+        // Clear form fields
+        nameInput.value = '';
+        emailInput.value = '';
+        messageInput.value = '';
+
+        // Hide the message after a few seconds
+        setTimeout(() => {
+            statusMessage.textContent = '';
+            statusMessage.classList.add('hidden');
+        }, 5000);
+    });
 });
