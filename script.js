@@ -1,14 +1,27 @@
 document.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
     
-    const name = document.querySelector('#name').value;
-    const email = document.querySelector('#email').value;
-    const message = document.querySelector('#message').value;
+    const nameInput = document.querySelector('#name');
+    const emailInput = document.querySelector('#email');
+    const messageInput = document.querySelector('#message');
+    const successMessage = document.querySelector('#success-message');
 
+    // Simulate form submission
     console.log('Form Submitted');
-    console.log('Name:', name);
-    console.log('Email:', email);
-    console.log('Message:', message);
+    console.log('Name:', nameInput.value);
+    console.log('Email:', emailInput.value);
+    console.log('Message:', messageInput.value);
     
-    alert("Thank you for reaching out! Your message has been sent.");
+    // Display success message
+    successMessage.textContent = "Thank you for reaching out! Your message has been sent.";
+
+    // Clear form fields
+    nameInput.value = '';
+    emailInput.value = '';
+    messageInput.value = '';
+
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+        successMessage.textContent = '';
+    }, 5000);
 });
