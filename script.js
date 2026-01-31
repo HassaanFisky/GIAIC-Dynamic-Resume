@@ -10,5 +10,12 @@ document.querySelector('form').addEventListener('submit', function (e) {
     console.log('Email:', email);
     console.log('Message:', message);
     
-    alert("Thank you for reaching out! Your message has been sent.");
+    const successMessage = document.getElementById('success-message');
+    successMessage.classList.remove('hidden');
+
+    e.target.reset();
+
+    setTimeout(() => {
+        successMessage.classList.add('hidden');
+    }, 5000);
 });
